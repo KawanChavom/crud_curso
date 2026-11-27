@@ -3,7 +3,7 @@ import db from "../Config/Database.js";
 
 db.run(`
   CREATE TABLE IF NOT EXISTS curso (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_cursos INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL UNIQUE,
     area TEXT NOT NULL,
     nivel TEXT NOT NULL,
@@ -22,8 +22,8 @@ function createcursoRepository(novocurso) {
     db.run(
       `INSERT INTO curso (nome, area, nivel, modalidade) VALUES (?,?,?,?)`,
       [nome, area, nivel, modalidade],
-      (error) => {
-        if (err) {
+      function (error) {
+        if (error) {
           rej(error); 
 
         } else {
@@ -34,7 +34,7 @@ function createcursoRepository(novocurso) {
   });
 }
 
-function readcursoRepository() {
+function readAllcursoRepository() {
   return new Promise((res, rej) => {
     db.all(`SELECT * FROM curso`, [], (err, rows) => {
       if (err) {
@@ -48,5 +48,5 @@ function readcursoRepository() {
 
 export default {
   createcursoRepository,
-  readcursoRepository,
+  readAllcursoRepository
 };

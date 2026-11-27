@@ -1,12 +1,12 @@
+import { Router } from "express";
 
 import cursoController from "../Controller/Controller.curso.js";
 
-import { Router } from "express";
 
 const cursoRouter = Router();
 
 cursoRouter.post("/curso", cursoController.createcursoController);
 
-cursoRouter.get('/curso', cursoController.readcursoController);
+cursoRouter.get('/curso', cursoController.readAllcursoController);
 
 export default cursoRouter;

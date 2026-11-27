@@ -12,7 +12,7 @@ async function createcursoService(novocurso) {
 }
 
 async function readcursoService() {
-  const cursos = await cursoRepository.readALLcursoRepository();
+  const cursos = await cursoRepository.readAllcursoRepository();
   return cursos;
 }
 
