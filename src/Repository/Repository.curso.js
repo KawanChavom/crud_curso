@@ -4,7 +4,7 @@ import db from "../Config/Database.js";
 db.run(`
   CREATE TABLE IF NOT EXISTS curso (
     id_cursos INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome TEXT NOT NULL UNIQUE,
+    nome TEXT NOT NULL,
     area TEXT NOT NULL,
     nivel TEXT NOT NULL,
     modalidade TEXT NOT NULL

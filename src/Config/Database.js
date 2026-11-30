@@ -9,6 +9,9 @@ const db = new sqlite3.Database("Database.sqlite3", (err) => {
   else {
   console.log("Conectado ao banco de dados com sucesso. ") }
   }
+
+
+  
 );
 
 export default db;
