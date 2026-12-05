@@ -18,11 +18,38 @@ async function readAllcursoController(req, res) {
     res.status(200).send(cursos); 
     
   } catch (error) {
-    res.status(500).send(error.message); 
+    res.status(404).send(error.message); 
   }
 }
+
+async function deleteCursoController(req, res) {
+    const { id } = req.params;
+
+    try {
+        const retorno = await cursoService.deleteCursoService(id);
+
+        res.status(200).send(retorno);
+    } catch(error) {
+        res.status(400).send(error.message);
+    }
+  }
+
+async function updateCursoController(req, res) {
+    const { id } = req.params;
+    const cursoAtualizado = req.body;
+
+    try {
+        const cursoRetorno = await cursoService.updateCursoService(id, cursoAtualizado);
+
+        res.status(200).send(cursoRetorno);
+    } catch(error) {
+        res.status(400).send(error.message);
+    }
+}  
 
 export default {
   createcursoController,
   readAllcursoController,
+  deleteCursoController,
+  updateCursoController
 };
