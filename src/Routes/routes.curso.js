@@ -5,9 +5,9 @@ import cursoController from "../Controller/Controller.curso.js";
 
 const cursoRouter = Router();
 
-cursoRouter.post("/curso", cursoController.createcursoController);
+cursoRouter.post("/cursos", cursoController.createcursoController);
 
-cursoRouter.get('/curso', cursoController.readAllcursoController);
+cursoRouter.get('/cursos', cursoController.readAllcursoController);
 
 cursoRouter.delete("/cursos/:id", cursoController.deleteCursoController);
 
